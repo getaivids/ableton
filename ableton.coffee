@@ -45,17 +45,15 @@ class Ableton
       .pipe(concat(onLoad(callback, @parseMode)))
 
   write: (xml, callback) ->
-    unless data
+    unless xml
       callback(new Error('No data to write'))
       return
-
-    global.path = @path
 
     zlib.gzip(xml, (error, data) ->
       if error
         callback(error)
       else
-        fs.writeFile(path, data, (error) ->
+        fs.writeFile(@path, data, (error) ->
           callback(error)
         )
     )

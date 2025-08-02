@@ -14,8 +14,7 @@ module.exports = (grunt) ->
           reporter: 'spec'
           require: ['coffee-script/register']
         src: [
-          'test/helper.coffee'
-          'test/specs/*.coffee'
+          'test/spec/ableton-spec.coffee'
         ]
 
     coffeelint:
